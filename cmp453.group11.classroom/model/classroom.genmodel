@@ -8,5 +8,7 @@
   <foreignModel>classroom.ecore</foreignModel>
   <testsDirectory xsi:nil="true"/>
   <genPackages prefix="Classroom" basePackage="cmp453.group11" disposableProviderFactory="true"
-      ecorePackage="classroom.ecore#/"/>
+      ecorePackage="classroom.ecore#/">
+    <genClasses ecoreClass="classroom.ecore#//TestClass"/>
+  </genPackages>
 </genmodel:GenModel>

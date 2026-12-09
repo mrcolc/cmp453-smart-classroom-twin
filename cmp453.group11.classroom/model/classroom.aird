@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:description="http://www.eclipse.org/sirius/description/1.1.0" xmlns:description_1="http://www.eclipse.org/sirius/diagram/description/1.1.0" xmlns:diagram="http://www.eclipse.org/sirius/diagram/1.1.0" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.3/notation" xmlns:viewpoint="http://www.eclipse.org/sirius/1.1.0" xsi:schemaLocation="http://www.eclipse.org/sirius/description/1.1.0 http://www.eclipse.org/sirius/1.1.0#//description http://www.eclipse.org/sirius/diagram/description/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description">
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:description="http://www.eclipse.org/sirius/description/1.1.0" xmlns:description_1="http://www.eclipse.org/sirius/diagram/description/1.1.0" xmlns:diagram="http://www.eclipse.org/sirius/diagram/1.1.0" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.3/notation" xmlns:style="http://www.eclipse.org/sirius/diagram/description/style/1.1.0" xmlns:viewpoint="http://www.eclipse.org/sirius/1.1.0" xsi:schemaLocation="http://www.eclipse.org/sirius/description/1.1.0 http://www.eclipse.org/sirius/1.1.0#//description http://www.eclipse.org/sirius/diagram/description/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description http://www.eclipse.org/sirius/diagram/description/style/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description/style">
   <viewpoint:DAnalysis uid="_vG4mAPQSEfG7-aQdRmyWjg" selectedViews="_vHwIsPQSEfG7-aQdRmyWjg" version="15.4.1.202403191723">
     <semanticResources>classroom.ecore</semanticResources>
     <semanticResources>classroom.genmodel</semanticResources>
     <ownedViews xmi:type="viewpoint:DView" uid="_vHwIsPQSEfG7-aQdRmyWjg">
       <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']"/>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_vIGuAPQSEfG7-aQdRmyWjg" name="classroom" repPath="#_vIFf4PQSEfG7-aQdRmyWjg" changeId="1796846073450">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_vIGuAPQSEfG7-aQdRmyWjg" name="classroom" repPath="#_vIFf4PQSEfG7-aQdRmyWjg" changeId="1796847232943">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="classroom.ecore#/"/>
       </ownedRepresentationDescriptors>
@@ -14,12 +14,29 @@
   <diagram:DSemanticDiagram uid="_vIFf4PQSEfG7-aQdRmyWjg">
     <ownedAnnotationEntries xmi:type="description:AnnotationEntry" uid="_vIHVEPQSEfG7-aQdRmyWjg" source="GMF_DIAGRAMS">
       <data xmi:type="notation:Diagram" xmi:id="_vIHVEfQSEfG7-aQdRmyWjg" type="Sirius" element="_vIFf4PQSEfG7-aQdRmyWjg" measurementUnit="Pixel">
+        <children xmi:type="notation:Node" xmi:id="_ZwehwPQVEfG_bfszQJIX9g" type="2003" element="_ZwQfUPQVEfG_bfszQJIX9g">
+          <children xmi:type="notation:Node" xmi:id="_ZwgW8PQVEfG_bfszQJIX9g" type="5007"/>
+          <children xmi:type="notation:Node" xmi:id="_Zwg-APQVEfG_bfszQJIX9g" type="7004">
+            <styles xmi:type="notation:SortingStyle" xmi:id="_Zwg-AfQVEfG_bfszQJIX9g"/>
+            <styles xmi:type="notation:FilteringStyle" xmi:id="_Zwg-AvQVEfG_bfszQJIX9g"/>
+          </children>
+          <styles xmi:type="notation:ShapeStyle" xmi:id="_ZwehwfQVEfG_bfszQJIX9g" fontName="Segoe UI" fontHeight="8"/>
+          <layoutConstraint xmi:type="notation:Bounds" xmi:id="_ZwehwvQVEfG_bfszQJIX9g" x="575" y="275" width="120" height="100"/>
+        </children>
         <styles xmi:type="notation:DiagramStyle" xmi:id="_vIHVEvQSEfG7-aQdRmyWjg"/>
       </data>
     </ownedAnnotationEntries>
     <ownedAnnotationEntries xmi:type="description:AnnotationEntry" uid="_vIMNkPQSEfG7-aQdRmyWjg" source="DANNOTATION_CUSTOMIZATION_KEY">
       <data xmi:type="diagram:ComputedStyleDescriptionRegistry" uid="_vIMNkfQSEfG7-aQdRmyWjg"/>
     </ownedAnnotationEntries>
+    <ownedDiagramElements xmi:type="diagram:DNodeList" uid="_ZwQfUPQVEfG_bfszQJIX9g" name="TestClass" tooltipText="" width="12" height="10">
+      <target xmi:type="ecore:EClass" href="classroom.ecore#//TestClass"/>
+      <semanticElements xmi:type="ecore:EClass" href="classroom.ecore#//TestClass"/>
+      <ownedStyle xmi:type="diagram:FlatContainerStyle" uid="_ZwTioPQVEfG_bfszQJIX9g" borderSize="1" borderSizeComputationExpression="1" backgroundStyle="Liquid" foregroundColor="255,252,216">
+        <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@style"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_1:ContainerMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']"/>
+    </ownedDiagramElements>
     <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
     <filterVariableHistory xmi:type="diagram:FilterVariableHistory" uid="_vIGG8PQSEfG7-aQdRmyWjg"/>
     <activatedLayers xmi:type="description_1:Layer" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer"/>
