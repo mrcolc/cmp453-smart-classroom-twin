@@ -45,22 +45,28 @@
       <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//StateVariable/ILLUMINANCE"/>
       <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//StateVariable/OCCUPANCY_PERCENTAGE"/>
     </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="classroom.ecore#//ActionType">
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//ActionType/TURN_ON"/>
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//ActionType/TURN_OFF"/>
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//ActionType/SET_MODE"/>
+      <genEnumLiterals ecoreEnumLiteral="classroom.ecore#//ActionType/NOTIFY"/>
+    </genEnums>
     <genClasses ecoreClass="classroom.ecore#//SmartClassroomSystem">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//SmartClassroomSystem/name"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference classroom.ecore#//SmartClassroomSystem/classrooms"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference classroom.ecore#//SmartClassroomSystem/courses"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference classroom.ecore#//SmartClassroomSystem/rules"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference classroom.ecore#//SmartClassroomSystem/simulations"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference classroom.ecore#//SmartClassroomSystem/simulation"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference classroom.ecore#//SmartClassroomSystem/notificationService"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference classroom.ecore#//SmartClassroomSystem/automationrules"/>
     </genClasses>
     <genClasses ecoreClass="classroom.ecore#//Classroom">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Classroom/id"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Classroom/name"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Classroom/capacity"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Classroom/floor"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference classroom.ecore#//Classroom/equipment"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference classroom.ecore#//Classroom/schedules"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference classroom.ecore#//Classroom/equipments"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference classroom.ecore#//Classroom/sensors"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference classroom.ecore#//Classroom/schedule"/>
     </genClasses>
     <genClasses image="false" ecoreClass="classroom.ecore#//Equipment">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Equipment/id"/>
@@ -81,53 +87,42 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Course/name"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Course/registeredStudents"/>
     </genClasses>
-    <genClasses ecoreClass="classroom.ecore#//ScheduleEntry">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//ScheduleEntry/day"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//ScheduleEntry/startTime"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//ScheduleEntry/endTime"/>
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//ScheduleEntry/course"/>
-      <genOperations ecoreOperation="classroom.ecore#//ScheduleEntry/startMinutes"/>
-      <genOperations ecoreOperation="classroom.ecore#//ScheduleEntry/endMinutes"/>
+    <genClasses ecoreClass="classroom.ecore#//Schedule">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Schedule/day"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Schedule/startTime"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Schedule/endTime"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//Schedule/course"/>
     </genClasses>
     <genClasses ecoreClass="classroom.ecore#//AutomationRule">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//AutomationRule/name"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//AutomationRule/description"/>
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//AutomationRule/classroom"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference classroom.ecore#//AutomationRule/conditions"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference classroom.ecore#//AutomationRule/actions"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//AutomationRule/classroom"/>
     </genClasses>
     <genClasses image="false" ecoreClass="classroom.ecore#//Condition"/>
-    <genClasses ecoreClass="classroom.ecore#//Comparison">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Comparison/variable"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Comparison/operator"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Comparison/value"/>
+    <genClasses ecoreClass="classroom.ecore#//ComparisonCondition">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//ComparisonCondition/variable"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//ComparisonCondition/operator"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//ComparisonCondition/value"/>
     </genClasses>
     <genClasses ecoreClass="classroom.ecore#//AndCondition">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference classroom.ecore#//AndCondition/operands"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference classroom.ecore#//AndCondition/left"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference classroom.ecore#//AndCondition/right"/>
     </genClasses>
     <genClasses ecoreClass="classroom.ecore#//TemporalCondition">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//TemporalCondition/durationMinutes"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference classroom.ecore#//TemporalCondition/condition"/>
     </genClasses>
-    <genClasses image="false" ecoreClass="classroom.ecore#//Action"/>
-    <genClasses image="false" ecoreClass="classroom.ecore#//EquipmentAction">
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//EquipmentAction/target"/>
-    </genClasses>
-    <genClasses ecoreClass="classroom.ecore#//TurnOnAction"/>
-    <genClasses ecoreClass="classroom.ecore#//TurnOffAction"/>
-    <genClasses ecoreClass="classroom.ecore#//SetModeAction">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//SetModeAction/mode"/>
-    </genClasses>
-    <genClasses ecoreClass="classroom.ecore#//NotifyAction">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//NotifyAction/message"/>
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//NotifyAction/service"/>
+    <genClasses image="false" ecoreClass="classroom.ecore#//Action">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Action/type"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Action/targetMode"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Action/message"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//Action/targetEquipment"/>
     </genClasses>
     <genClasses ecoreClass="classroom.ecore#//NotificationService">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//NotificationService/name"/>
     </genClasses>
     <genClasses ecoreClass="classroom.ecore#//Simulation">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Simulation/name"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Simulation/day"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Simulation/startTime"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Simulation/duration"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Simulation/timeInterval"/>
