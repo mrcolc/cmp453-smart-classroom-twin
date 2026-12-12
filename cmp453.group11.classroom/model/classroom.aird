@@ -3,9 +3,10 @@
   <viewpoint:DAnalysis uid="_vG4mAPQSEfG7-aQdRmyWjg" selectedViews="_vHwIsPQSEfG7-aQdRmyWjg" version="15.4.1.202403191723">
     <semanticResources>classroom.ecore</semanticResources>
     <semanticResources>classroom.genmodel</semanticResources>
+    <semanticResources>eng101_valid.xmi</semanticResources>
     <ownedViews xmi:type="viewpoint:DView" uid="_vHwIsPQSEfG7-aQdRmyWjg">
       <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']"/>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_vIGuAPQSEfG7-aQdRmyWjg" name="classroom" repPath="#_vIFf4PQSEfG7-aQdRmyWjg" changeId="1796938684841">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_vIGuAPQSEfG7-aQdRmyWjg" name="classroom" repPath="#_vIFf4PQSEfG7-aQdRmyWjg" changeId="1797069729013">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="classroom.ecore#/"/>
       </ownedRepresentationDescriptors>
@@ -601,7 +602,7 @@
         </edges>
         <edges xmi:type="notation:Edge" xmi:id="_k9H8KPTgEfGIgebLSMWHmQ" type="4001" element="_k822ePTgEfGIgebLSMWHmQ" source="_k8_ZS_TgEfGIgebLSMWHmQ" target="_k8-yMPTgEfGIgebLSMWHmQ">
           <children xmi:type="notation:Node" xmi:id="_k9H8LPTgEfGIgebLSMWHmQ" type="6001">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_k9H8LfTgEfGIgebLSMWHmQ" x="59" y="-10"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_k9H8LfTgEfGIgebLSMWHmQ" x="80" y="-21"/>
           </children>
           <children xmi:type="notation:Node" xmi:id="_k9H8LvTgEfGIgebLSMWHmQ" type="6002">
             <layoutConstraint xmi:type="notation:Bounds" xmi:id="_k9H8L_TgEfGIgebLSMWHmQ" x="142" y="-54"/>
@@ -649,33 +650,33 @@
         </edges>
         <edges xmi:type="notation:Edge" xmi:id="_k9KYbvTgEfGIgebLSMWHmQ" type="4001" element="_k84rlvTgEfGIgebLSMWHmQ" source="_k8_ZS_TgEfGIgebLSMWHmQ" target="_k8-yMPTgEfGIgebLSMWHmQ">
           <children xmi:type="notation:Node" xmi:id="_k9KYcvTgEfGIgebLSMWHmQ" type="6001">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_k9KYc_TgEfGIgebLSMWHmQ" x="-33" y="-10"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_k9KYc_TgEfGIgebLSMWHmQ" x="-40" y="-8"/>
           </children>
           <children xmi:type="notation:Node" xmi:id="_k9KYdPTgEfGIgebLSMWHmQ" type="6002">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_k9KYdfTgEfGIgebLSMWHmQ" y="10"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_k9KYdfTgEfGIgebLSMWHmQ" x="6" y="10"/>
           </children>
           <children xmi:type="notation:Node" xmi:id="_k9KYdvTgEfGIgebLSMWHmQ" type="6003">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_k9KYd_TgEfGIgebLSMWHmQ" x="-33" y="10"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_k9KYd_TgEfGIgebLSMWHmQ" x="-34" y="6"/>
           </children>
           <styles xmi:type="notation:ConnectorStyle" xmi:id="_k9KYb_TgEfGIgebLSMWHmQ" routing="Tree"/>
           <styles xmi:type="notation:FontStyle" xmi:id="_k9KYcPTgEfGIgebLSMWHmQ" fontName="Segoe UI" fontHeight="8"/>
-          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_k9KYcfTgEfGIgebLSMWHmQ" points="[0, 0, 330, 129]$[0, -73, 330, 56]$[-330, -73, 0, 56]$[-330, -129, 0, 0]"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_k9KYcfTgEfGIgebLSMWHmQ" points="[0, 0, 225, 209]$[0, -141, 225, 68]$[-196, -141, 29, 68]$[-196, -209, 29, 0]"/>
           <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_k9K_cPTgEfGIgebLSMWHmQ" id="(0.5084745762711864,0.0)"/>
           <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_k9K_cfTgEfGIgebLSMWHmQ" id="(0.5084745762711864,1.0)"/>
         </edges>
         <edges xmi:type="notation:Edge" xmi:id="_k9K_cvTgEfGIgebLSMWHmQ" type="4001" element="_k84rnfTgEfGIgebLSMWHmQ" source="_k8_ZUvTgEfGIgebLSMWHmQ" target="_k8-yMPTgEfGIgebLSMWHmQ">
           <children xmi:type="notation:Node" xmi:id="_k9K_dvTgEfGIgebLSMWHmQ" type="6001">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_k9K_d_TgEfGIgebLSMWHmQ" x="7" y="-10"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_k9K_d_TgEfGIgebLSMWHmQ" x="-28" y="-10"/>
           </children>
           <children xmi:type="notation:Node" xmi:id="_k9K_ePTgEfGIgebLSMWHmQ" type="6002">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_k9K_efTgEfGIgebLSMWHmQ" y="10"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_k9K_efTgEfGIgebLSMWHmQ" x="1" y="10"/>
           </children>
           <children xmi:type="notation:Node" xmi:id="_k9K_evTgEfGIgebLSMWHmQ" type="6003">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_k9K_e_TgEfGIgebLSMWHmQ" y="10"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_k9K_e_TgEfGIgebLSMWHmQ" x="-34" y="10"/>
           </children>
           <styles xmi:type="notation:ConnectorStyle" xmi:id="_k9K_c_TgEfGIgebLSMWHmQ" routing="Tree"/>
           <styles xmi:type="notation:FontStyle" xmi:id="_k9K_dPTgEfGIgebLSMWHmQ" fontName="Segoe UI" fontHeight="8"/>
-          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_k9K_dfTgEfGIgebLSMWHmQ" points="[0, 0, -167, 129]$[0, -80, -167, 49]$[167, -80, 0, 49]$[167, -129, 0, 0]"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_k9K_dfTgEfGIgebLSMWHmQ" points="[-1, 0, -302, 226]$[-1, -146, -302, 80]$[330, -146, 29, 80]$[330, -226, 29, 0]"/>
           <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_k9K_fPTgEfGIgebLSMWHmQ" id="(0.503448275862069,0.0)"/>
           <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_k9K_ffTgEfGIgebLSMWHmQ" id="(0.5084745762711864,1.0)"/>
         </edges>
@@ -745,7 +746,7 @@
         </edges>
         <edges xmi:type="notation:Edge" xmi:id="_U0vfIPTnEfGIgebLSMWHmQ" type="4001" element="_U0tC_vTnEfGIgebLSMWHmQ" source="_k8_ZS_TgEfGIgebLSMWHmQ" target="_k8-yMPTgEfGIgebLSMWHmQ">
           <children xmi:type="notation:Node" xmi:id="_U0vfJPTnEfGIgebLSMWHmQ" type="6001">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_U0vfJfTnEfGIgebLSMWHmQ" x="77" y="-37"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_U0vfJfTnEfGIgebLSMWHmQ" x="85" y="-36"/>
           </children>
           <children xmi:type="notation:Node" xmi:id="_U0vfJvTnEfGIgebLSMWHmQ" type="6002">
             <layoutConstraint xmi:type="notation:Bounds" xmi:id="_U0vfJ_TnEfGIgebLSMWHmQ" y="10"/>
