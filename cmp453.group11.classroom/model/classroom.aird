@@ -7,7 +7,7 @@
     <semanticResources>eng101-invalid.xmi</semanticResources>
     <ownedViews xmi:type="viewpoint:DView" uid="_vHwIsPQSEfG7-aQdRmyWjg">
       <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']"/>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_vIGuAPQSEfG7-aQdRmyWjg" name="classroom" repPath="#_vIFf4PQSEfG7-aQdRmyWjg" changeId="1797089611952">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_vIGuAPQSEfG7-aQdRmyWjg" name="classroom" repPath="#_vIFf4PQSEfG7-aQdRmyWjg" changeId="1797099253511">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="classroom.ecore#/"/>
       </ownedRepresentationDescriptors>
@@ -394,7 +394,7 @@
             <styles xmi:type="notation:SortingStyle" xmi:id="_k9AAWfTgEfGIgebLSMWHmQ"/>
             <styles xmi:type="notation:FilteringStyle" xmi:id="_k9AAWvTgEfGIgebLSMWHmQ"/>
           </children>
-          <styles xmi:type="notation:ShapeStyle" xmi:id="_k9AAVfTgEfGIgebLSMWHmQ" fontName="Segoe UI" fontHeight="8" italic="true"/>
+          <styles xmi:type="notation:ShapeStyle" xmi:id="_k9AAVfTgEfGIgebLSMWHmQ" fontName="Segoe UI" fontHeight="8"/>
           <layoutConstraint xmi:type="notation:Bounds" xmi:id="_k9AAVvTgEfGIgebLSMWHmQ" x="1700" y="345"/>
         </children>
         <children xmi:type="notation:Node" xmi:id="_k9AnbvTgEfGIgebLSMWHmQ" type="2003" element="_k6RccPTgEfGIgebLSMWHmQ">
@@ -795,7 +795,7 @@
         </edges>
         <edges xmi:type="notation:Edge" xmi:id="_lKkeEPTnEfGIgebLSMWHmQ" type="4001" element="_lKiCMPTnEfGIgebLSMWHmQ" source="_k9AAVPTgEfGIgebLSMWHmQ" target="_jG6MEvQdEfGcM7CocGnz4Q">
           <children xmi:type="notation:Node" xmi:id="_lKkeFPTnEfGIgebLSMWHmQ" type="6001">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_lKkeFfTnEfGIgebLSMWHmQ" x="-12" y="-78"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_lKkeFfTnEfGIgebLSMWHmQ" x="61" y="-17"/>
           </children>
           <children xmi:type="notation:Node" xmi:id="_lKkeFvTnEfGIgebLSMWHmQ" type="6002">
             <layoutConstraint xmi:type="notation:Bounds" xmi:id="_lKkeF_TnEfGIgebLSMWHmQ" x="12" y="10"/>
@@ -1189,8 +1189,8 @@
       <ownedElements xmi:type="diagram:DNodeListElement" uid="_jGkNxvQdEfGcM7CocGnz4Q" name="state : OperationalState = INACTIVE" tooltipText="">
         <target xmi:type="ecore:EAttribute" href="classroom.ecore#//Equipment/state"/>
         <semanticElements xmi:type="ecore:EAttribute" href="classroom.ecore#//Equipment/state"/>
-        <ownedStyle xmi:type="diagram:BundledImage" uid="_jGkNx_QdEfGcM7CocGnz4Q" labelAlignment="LEFT">
-          <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EAttribute']/@style"/>
+        <ownedStyle xmi:type="diagram:BundledImage" uid="_L0wqF_ZgEfGLJNlQsqQ1Mg" labelAlignment="LEFT" description="_jGi_oPQdEfGcM7CocGnz4Q">
+          <labelFormat>bold</labelFormat>
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EAttribute']"/>
       </ownedElements>
@@ -1532,7 +1532,7 @@
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EAttribute']"/>
       </ownedElements>
-      <ownedElements xmi:type="diagram:DNodeListElement" uid="_ue6zwPTmEfGIgebLSMWHmQ" name="timeInterval : EInt" tooltipText="">
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_ue6zwPTmEfGIgebLSMWHmQ" name="timeInterval : EInt = 5" tooltipText="">
         <target xmi:type="ecore:EAttribute" href="classroom.ecore#//Simulation/timeInterval"/>
         <semanticElements xmi:type="ecore:EAttribute" href="classroom.ecore#//Simulation/timeInterval"/>
         <ownedStyle xmi:type="diagram:BundledImage" uid="_xV62T_TmEfGIgebLSMWHmQ" labelAlignment="LEFT" description="_jGi_oPQdEfGcM7CocGnz4Q">

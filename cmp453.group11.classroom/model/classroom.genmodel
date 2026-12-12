@@ -113,7 +113,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//TemporalCondition/durationMinutes"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference classroom.ecore#//TemporalCondition/condition"/>
     </genClasses>
-    <genClasses image="false" ecoreClass="classroom.ecore#//Action">
+    <genClasses ecoreClass="classroom.ecore#//Action">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Action/type"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Action/targetMode"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Action/message"/>
