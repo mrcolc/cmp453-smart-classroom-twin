@@ -4,7 +4,7 @@
     <semanticResources>classroom.ecore</semanticResources>
     <semanticResources>classroom.genmodel</semanticResources>
     <semanticResources>eng101_valid.xmi</semanticResources>
-    <semanticResources>eng101-invalid.xmi</semanticResources>
+    <semanticResources>eng101_invalid.xmi</semanticResources>
     <ownedViews xmi:type="viewpoint:DView" uid="_vHwIsPQSEfG7-aQdRmyWjg">
       <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']"/>
       <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_vIGuAPQSEfG7-aQdRmyWjg" name="classroom" repPath="#_vIFf4PQSEfG7-aQdRmyWjg" changeId="1797099253511">
