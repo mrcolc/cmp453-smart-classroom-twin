@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classroom:SmartClassroomSystem
+    xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:classroom="http://www.hacettepe.edu.tr/cmp453/group11/classroom"
+    xsi:schemaLocation="http://www.hacettepe.edu.tr/cmp453/group11/classroom classroom.ecore"
+    name="Engineering Building INVALID">
+  <classrooms id="ENG-101" name="Smart Classroom ENG-101" capacity="120" floor="1">
+    <schedules day="MONDAY" startTime="540" endTime="660" course="//@courses.0"/>
+    <schedules day="MONDAY" startTime="600" endTime="720" course="//@courses.1"/>
+    <schedules day="TUESDAY" startTime="840" endTime="780" course="//@courses.0"/>
+    <schedules day="WEDNESDAY" startTime="540" endTime="600" course="//@courses.2"/>
+    <equipments xsi:type="classroom:HVAC" id="AC1" state="ACTIVE" mode="AUTOMATIC"/>
+    <equipments xsi:type="classroom:Light" id="L1" state="ACTIVE"/>
+    <equipments xsi:type="classroom:Projector" id="P1" state="INACTIVE"/>
+    <equipments xsi:type="classroom:Light" id="L1" state="ACTIVE"/>
+    <sensors id="OS1" type="OCCUPANCY" measurementInterval="5"/>
+    <sensors id="TS1" type="TEMPERATURE" measurementInterval="5"/>
+    <sensors id="IS1" type="ILLUMINANCE" measurementInterval="5"/>
+    <sensors id="TS1" type="TEMPERATURE" measurementInterval="5"/>
+  </classrooms>
+  <classrooms id="ENG-101" name="Duplicate Classroom" capacity="0" floor="2">
+    <equipments xsi:type="classroom:Light" id="L2" state="ACTIVE"/>
+  </classrooms>
+  <courses code="CENG301" name="Software Engineering" registeredStudents="95"/>
+  <courses code="CENG302" name="Software Architecture" registeredStudents="60"/>
+  <courses code="CENG399" name="Overbooked Seminar" registeredStudents="150"/>
+  <simulation startTime="540" duration="0" timeInterval="5" classroom="//@classrooms.0"/>
+  <notificationService name="SystemNotifications"/>
+  <automationrules name="R-01" classroom="//@classrooms.0">
+    <conditions xsi:type="classroom:TemporalCondition" durationMinutes="10">
+      <condition xsi:type="classroom:ComparisonCondition" variable="OCCUPANCY" operator="EQUAL" value="0.0"/>
+    </conditions>
+    <actions type="TURN_OFF"/>
+  </automationrules>
+  <automationrules name="R-02" classroom="//@classrooms.0">
+    <conditions xsi:type="classroom:AndCondition">
+      <left xsi:type="classroom:ComparisonCondition" variable="OCCUPANCY" operator="GREATER_THAN" value="0.0"/>
+      <right xsi:type="classroom:ComparisonCondition" variable="TEMPERATURE" operator="GREATER_THAN" value="26.0"/>
+    </conditions>
+    <actions type="SET_MODE" targetMode="COOLING" targetEquipment="//@classrooms.0/@equipments.1"/>
+  </automationrules>
+  <automationrules name="R-03" classroom="//@classrooms.0">
+    <conditions xsi:type="classroom:ComparisonCondition" variable="OCCUPANCY_PERCENTAGE" operator="GREATER_THAN" value="90.0"/>
+  </automationrules>
+  <automationrules name="R-04" classroom="//@classrooms.0">
+    <conditions xsi:type="classroom:ComparisonCondition" variable="ILLUMINANCE" operator="LESS_THAN" value="200.0"/>
+    <actions type="TURN_ON" targetEquipment="//@classrooms.1/@equipments.0"/>
+  </automationrules>
+</classroom:SmartClassroomSystem>

@@ -47,11 +47,12 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="SmartClassroomSystem">
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
-      <details key="constraints" value="UniqueClassroomId UniqueCourseCode"/>
+      <details key="constraints" value="UniqueClassroomId UniqueCourseCode UniqueRuleName"/>
     </eAnnotations>
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
       <details key="UniqueClassroomId" value="classrooms->isUnique(id)"/>
       <details key="UniqueCourseCode" value="courses->isUnique(code)"/>
+      <details key="UniqueRuleName" value="automationrules->isUnique(name)"/>
     </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="classrooms" upperBound="-1"
@@ -146,10 +147,11 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="AutomationRule">
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
-      <details key="constraints" value="RuleHasConditionAndAction"/>
+      <details key="constraints" value="RuleHasConditionAndAction DC13_ActionTargetInClassroom"/>
     </eAnnotations>
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
       <details key="RuleHasConditionAndAction" value="conditions->notEmpty() and actions->notEmpty()"/>
+      <details key="DC13_ActionTargetInClassroom" value="classroom &lt;> null implies actions->forAll(a | a.targetEquipment &lt;> null implies classroom.equipments->includes(a.targetEquipment))"/>
     </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="conditions" lowerBound="1"
@@ -194,16 +196,19 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Action">
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
-      <details key="constraints" value="ValidActionTarget ValidHVACMode"/>
+      <details key="constraints" value="ValidActionTarget ValidHVACMode NotifyHasMessage"/>
     </eAnnotations>
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
-      <details key="ValidActionTarget" value="(type &lt;> ActionType::NOTIFY implies targetEquipment &lt;> null) and (type = ActionType::NOTIFY implies targetEquipment = null)"/>
+      <details key="ValidActionTarget" value="(type &lt;> ActionType::NOTIFY implies (targetEquipment &lt;> null and targetNotificationService = null)) and (type = ActionType::NOTIFY implies (targetNotificationService &lt;> null and targetEquipment = null))"/>
       <details key="ValidHVACMode" value="type = ActionType::SET_MODE implies (targetEquipment &lt;> null and targetEquipment.oclIsKindOf(HVAC))"/>
+      <details key="NotifyHasMessage" value="type = ActionType::NOTIFY implies (message &lt;> null and message.size() > 0)"/>
     </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" lowerBound="1" eType="#//ActionType"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="targetMode" eType="#//HVACMode"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="message" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="targetEquipment" eType="#//Equipment"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="targetNotificationService"
+        eType="#//NotificationService"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="NotificationService">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>

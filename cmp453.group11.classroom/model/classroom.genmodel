@@ -118,6 +118,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Action/targetMode"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//Action/message"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//Action/targetEquipment"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference classroom.ecore#//Action/targetNotificationService"/>
     </genClasses>
     <genClasses ecoreClass="classroom.ecore#//NotificationService">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute classroom.ecore#//NotificationService/name"/>
