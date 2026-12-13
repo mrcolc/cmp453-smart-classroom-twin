@@ -3,8 +3,8 @@
     xmi:version="2.0"
     xmlns:xmi="http://www.omg.org/XMI"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xmlns:classroom="http://www.hacettepe.edu.tr/cmp453/group11/classroom"
-    xsi:schemaLocation="http://www.hacettepe.edu.tr/cmp453/group11/classroom classroom.ecore"
+    xmlns:classroom="http://www.hacettepe.edu.tr/cmp453/group12/classroom"
+    xsi:schemaLocation="http://www.hacettepe.edu.tr/cmp453/group12/classroom classroom.ecore"
     name="Engineering Building INVALID">
   <classrooms id="ENG-101" name="Smart Classroom ENG-101" capacity="120" floor="1">
     <schedules day="MONDAY" startTime="540" endTime="660" course="//@courses.0"/>
