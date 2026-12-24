@@ -1,0 +1,44 @@
+system "Engineering Building" {
+	course CENG301 "Software Engineering" students 95
+
+	classroom ENG-101 "Engineering Building Room 101" {
+		capacity 120
+		floor 1
+
+		projector P1 state ACTIVE
+		light L1 state ACTIVE
+		hvac AC1 state ACTIVE mode AUTOMATIC
+
+		sensor OS1 type OCCUPANCY interval 5
+		sensor TS1 type TEMPERATURE interval 5
+		sensor IS1 type ILLUMINANCE interval 5
+
+		schedule CENG301 on MONDAY from 540 to 660
+	}
+
+	notificationService SystemNotifications
+
+	rule R-01 for ENG-101 {
+		when OCCUPANCY == 0 for 10 minutes
+		then
+			TURN_OFF target ENG-101.L1
+	}
+
+	rule R-02 for ENG-101 {
+		when OCCUPANCY > 0 AND TEMPERATURE > 26
+		then
+			SET_MODE target ENG-101.AC1 mode COOLING
+	}
+
+	rule R-03 for ENG-101 {
+		when OCCUPANCY_PERCENTAGE > 90
+		then
+			NOTIFY service SystemNotifications message "Classroom occupancy exceeded 90% capacity"
+	}
+
+	simulation for ENG-101 {
+		start 540
+		duration 120
+		interval 5
+	}
+}

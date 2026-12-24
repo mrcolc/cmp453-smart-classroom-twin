@@ -1,7 +1,18 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
-Bundle-Name: cmp453.group12.classroom
+Bundle-Name: %pluginName
 Bundle-SymbolicName: cmp453.group12.classroom;singleton:=true
+Automatic-Module-Name: cmp453.group12.classroom
 Bundle-Version: 0.1.0.qualifier
+Bundle-ClassPath: .
+Bundle-Vendor: %providerName
+Bundle-Localization: plugin
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Export-Package: cmp453.group12.classroom,
+ cmp453.group12.classroom.impl,
+ cmp453.group12.classroom.util
 Require-Bundle: org.eclipse.emf.ecore;visibility:=reexport,
+ org.eclipse.ocl.pivot;visibility:=reexport,
+ org.eclipse.ocl.examples.codegen;visibility:=reexport,
  org.eclipse.core.runtime
+Bundle-ActivationPolicy: lazy

@@ -1,0 +1,25 @@
+Manifest-Version: 1.0
+Automatic-Module-Name: cmp453.group12.classroom.dsl
+Bundle-ManifestVersion: 2
+Bundle-Name: cmp453.group12.classroom.dsl
+Bundle-Vendor: My Company
+Bundle-Version: 1.0.0.qualifier
+Bundle-SymbolicName: cmp453.group12.classroom.dsl; singleton:=true
+Bundle-ActivationPolicy: lazy
+Require-Bundle: cmp453.group12.classroom,
+ org.eclipse.xtext,
+ org.eclipse.xtext.xbase,
+ org.eclipse.equinox.common;bundle-version="3.19.0",
+ org.eclipse.xtext.xbase.lib;bundle-version="2.44.0",
+ org.antlr.runtime;bundle-version="[3.2.0,3.2.1)"
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Export-Package: cmp453.group12.classroom.dsl.formatting2,
+ cmp453.group12.classroom.dsl.parser.antlr,
+ cmp453.group12.classroom.dsl.generator,
+ cmp453.group12.classroom.dsl.parser.antlr.internal,
+ cmp453.group12.classroom.dsl.validation,
+ cmp453.group12.classroom.dsl.services,
+ cmp453.group12.classroom.dsl.scoping,
+ cmp453.group12.classroom.dsl.serializer,
+ cmp453.group12.classroom.dsl
+Import-Package: org.apache.log4j

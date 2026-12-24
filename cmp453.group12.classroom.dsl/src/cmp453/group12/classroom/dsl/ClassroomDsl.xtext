@@ -1,0 +1,121 @@
+grammar cmp453.group12.classroom.dsl.ClassroomDsl with org.eclipse.xtext.common.Terminals
+
+import "http://www.hacettepe.edu.tr/cmp453/group12/classroom"
+import "http://www.eclipse.org/emf/2002/Ecore" as ecore
+
+SmartClassroomSystem returns SmartClassroomSystem:
+	{SmartClassroomSystem}
+	'system' name=EString '{'
+		(courses+=Course)*
+		(classrooms+=Classroom)*
+		(notificationService=NotificationService)?
+		(automationrules+=AutomationRule)*
+		(simulation=Simulation)?
+	'}';
+
+Course returns Course:
+	'course' code=EntityId name=EString 'students' registeredStudents=EInt;
+
+Classroom returns Classroom:
+	'classroom' id=EntityId name=EString '{'
+		'capacity' capacity=EInt
+		'floor' floor=EInt
+		(equipments+=Equipment)*
+		(sensors+=Sensor)*
+		(schedules+=Schedule)*
+	'}';
+
+Equipment returns Equipment:
+	Projector | Light | HVAC;
+
+Projector returns Projector:
+	'projector' id=EntityId 'state' state=OperationalState;
+
+Light returns Light:
+	'light' id=EntityId 'state' state=OperationalState;
+
+HVAC returns HVAC:
+	'hvac' id=EntityId 'state' state=OperationalState 'mode' mode=HVACMode;
+
+Sensor returns Sensor:
+	'sensor' id=EntityId 'type' type=SensorType 'interval' measurementInterval=EInt;
+
+Schedule returns Schedule:
+	'schedule' course=[Course|EntityId] 'on' day=DayOfWeek 'from' startTime=EInt 'to' endTime=EInt;
+
+NotificationService returns NotificationService:
+	{NotificationService}
+	'notificationService' name=EntityId;
+
+AutomationRule returns AutomationRule:
+	'rule' name=EntityId 'for' classroom=[Classroom|EntityId] '{'
+		('when' conditions+=Condition (',' conditions+=Condition)*)?
+		('then' actions+=Action*)?
+	'}';
+
+Condition returns Condition:
+	AndCondition;
+
+AndCondition returns Condition:
+	TemporalCondition ({AndCondition.left=current} 'AND' right=TemporalCondition)*;
+
+TemporalCondition returns Condition:
+	PrimaryCondition ({TemporalCondition.condition=current} 'for' durationMinutes=EInt 'minutes')?;
+
+PrimaryCondition returns Condition:
+	ComparisonCondition | '(' Condition ')';
+
+ComparisonCondition returns ComparisonCondition:
+	variable=StateVariable operator=ComparisonOperator value=EDouble;
+
+Action returns Action:
+	type=ActionType
+	('target' targetEquipment=[Equipment|QualifiedId])?
+	('mode' targetMode=HVACMode)?
+	('service' targetNotificationService=[NotificationService|QualifiedId])?
+	('message' message=EString)?;
+
+Simulation returns Simulation:
+	'simulation' 'for' classroom=[Classroom|EntityId] '{'
+		'start' startTime=EInt
+		'duration' duration=EInt
+		'interval' timeInterval=EInt
+	'}';
+
+EntityId returns ecore::EString:
+	ID ('-' (ID | INT))*;
+
+QualifiedId returns ecore::EString:
+	EntityId ('.' EntityId)*;
+
+EString returns ecore::EString:
+	STRING | ID;
+
+EInt returns ecore::EInt:
+	'-'? INT;
+
+EDouble returns ecore::EDouble:
+	'-'? INT ('.' INT)?;
+
+enum DayOfWeek returns DayOfWeek:
+	MONDAY = 'MONDAY' | TUESDAY = 'TUESDAY' | WEDNESDAY = 'WEDNESDAY' |
+	THURSDAY = 'THURSDAY' | FRIDAY = 'FRIDAY' | SATURDAY = 'SATURDAY' | SUNDAY = 'SUNDAY';
+
+enum OperationalState returns OperationalState:
+	INACTIVE = 'INACTIVE' | ACTIVE = 'ACTIVE';
+
+enum HVACMode returns HVACMode:
+	OFF = 'OFF' | HEATING = 'HEATING' | COOLING = 'COOLING' | AUTOMATIC = 'AUTOMATIC';
+
+enum SensorType returns SensorType:
+	OCCUPANCY = 'OCCUPANCY' | TEMPERATURE = 'TEMPERATURE' | ILLUMINANCE = 'ILLUMINANCE';
+
+enum StateVariable returns StateVariable:
+	OCCUPANCY = 'OCCUPANCY' | TEMPERATURE = 'TEMPERATURE' |
+	ILLUMINANCE = 'ILLUMINANCE' | OCCUPANCY_PERCENTAGE = 'OCCUPANCY_PERCENTAGE';
+
+enum ComparisonOperator returns ComparisonOperator:
+	EQUAL = '==' | GREATER_THAN = '>' | LESS_THAN = '<';
+
+enum ActionType returns ActionType:
+	TURN_ON = 'TURN_ON' | TURN_OFF = 'TURN_OFF' | SET_MODE = 'SET_MODE' | NOTIFY = 'NOTIFY';

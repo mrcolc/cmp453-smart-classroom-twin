@@ -1,0 +1,16 @@
+Manifest-Version: 1.0
+Automatic-Module-Name: cmp453.group12.classroom.dsl.ide
+Bundle-ManifestVersion: 2
+Bundle-Name: cmp453.group12.classroom.dsl.ide
+Bundle-Vendor: My Company
+Bundle-Version: 1.0.0.qualifier
+Bundle-SymbolicName: cmp453.group12.classroom.dsl.ide; singleton:=true
+Bundle-ActivationPolicy: lazy
+Require-Bundle: cmp453.group12.classroom.dsl,
+ cmp453.group12.classroom,
+ org.eclipse.xtext.ide,
+ org.eclipse.xtext.xbase.ide,
+ org.antlr.runtime;bundle-version="[3.2.0,3.2.1)"
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Export-Package: cmp453.group12.classroom.dsl.ide.contentassist.antlr,
+ cmp453.group12.classroom.dsl.ide.contentassist.antlr.internal

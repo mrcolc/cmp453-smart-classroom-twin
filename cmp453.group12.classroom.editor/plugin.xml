@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+
+<!--
+-->
+
+<plugin>
+
+   <extension point="org.eclipse.ui.newWizards">
+      <!-- @generated classroom -->
+      <category
+            id="org.eclipse.emf.ecore.Wizard.category.ID"
+            name="%_UI_Wizard_category"/>
+      <wizard
+            id="cmp453.group12.classroom.presentation.ClassroomModelWizardID"
+            name="%_UI_ClassroomModelWizard_label"
+            class="cmp453.group12.classroom.presentation.ClassroomModelWizard"
+            category="org.eclipse.emf.ecore.Wizard.category.ID"
+            icon="icons/full/obj16/ClassroomModelFile.gif">
+         <description>%_UI_ClassroomModelWizard_description</description>
+         <selection class="org.eclipse.core.resources.IResource"/>
+      </wizard>
+   </extension>
+
+   <extension point="org.eclipse.ui.editors">
+      <!-- @generated classroom -->
+      <editor
+            id="cmp453.group12.classroom.presentation.ClassroomEditorID"
+            name="%_UI_ClassroomEditor_label"
+            icon="icons/full/obj16/ClassroomModelFile.gif"
+            extensions="classroom"
+            class="cmp453.group12.classroom.presentation.ClassroomEditor"
+            contributorClass="cmp453.group12.classroom.presentation.ClassroomActionBarContributor">
+      </editor>
+   </extension>
+
+</plugin>

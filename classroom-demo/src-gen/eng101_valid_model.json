@@ -1,0 +1,147 @@
+{
+  "systemName": "Engineering Building",
+  "notificationService": "SystemNotifications",
+  "courses": [
+    {
+      "code": "CENG301",
+      "name": "Software Engineering",
+      "registeredStudents": 95
+    }
+  ],
+  "classrooms": [
+    {
+      "id": "ENG-101",
+      "name": "Engineering Building Room 101",
+      "capacity": 120,
+      "floor": 1,
+      "equipments": [
+        {
+          "id": "P1",
+          "type": "PROJECTOR",
+          "state": "ACTIVE"
+        },
+        {
+          "id": "L1",
+          "type": "LIGHT",
+          "state": "ACTIVE"
+        },
+        {
+          "id": "AC1",
+          "type": "HVAC",
+          "state": "ACTIVE",
+          "mode": "AUTOMATIC"
+        }
+      ],
+      "sensors": [
+        {
+          "id": "OS1",
+          "type": "OCCUPANCY",
+          "measurementInterval": 5
+        },
+        {
+          "id": "TS1",
+          "type": "TEMPERATURE",
+          "measurementInterval": 5
+        },
+        {
+          "id": "IS1",
+          "type": "ILLUMINANCE",
+          "measurementInterval": 5
+        }
+      ],
+      "schedules": [
+        {
+          "courseCode": "CENG301",
+          "day": "MONDAY",
+          "startTime": 540,
+          "endTime": 660
+        }
+      ]
+    }
+  ],
+  "automationRules": [
+    {
+      "name": "R-01",
+      "classroomId": "ENG-101",
+      "conditions": [
+        {
+          "kind": "TEMPORAL",
+          "durationMinutes": 10,
+          "condition": {
+            "kind": "COMPARISON",
+            "variable": "OCCUPANCY",
+            "operator": "EQUAL",
+            "value": 0.0
+          }
+        }
+      ],
+      "actions": [
+        {
+          "type": "TURN_OFF",
+          "targetEquipmentId": "L1",
+          "targetMode": null,
+          "targetNotificationService": null,
+          "message": null
+        }
+      ]
+    },
+    {
+      "name": "R-02",
+      "classroomId": "ENG-101",
+      "conditions": [
+        {
+          "kind": "AND",
+          "left": {
+            "kind": "COMPARISON",
+            "variable": "OCCUPANCY",
+            "operator": "GREATER_THAN",
+            "value": 0.0
+          }
+          ,
+          "right": {
+            "kind": "COMPARISON",
+            "variable": "TEMPERATURE",
+            "operator": "GREATER_THAN",
+            "value": 26.0
+          }
+        }
+      ],
+      "actions": [
+        {
+          "type": "SET_MODE",
+          "targetEquipmentId": "AC1",
+          "targetMode": "COOLING",
+          "targetNotificationService": null,
+          "message": null
+        }
+      ]
+    },
+    {
+      "name": "R-03",
+      "classroomId": "ENG-101",
+      "conditions": [
+        {
+          "kind": "COMPARISON",
+          "variable": "OCCUPANCY_PERCENTAGE",
+          "operator": "GREATER_THAN",
+          "value": 90.0
+        }
+      ],
+      "actions": [
+        {
+          "type": "NOTIFY",
+          "targetEquipmentId": null,
+          "targetMode": null,
+          "targetNotificationService": "SystemNotifications",
+          "message": "Classroom occupancy exceeded 90% capacity"
+        }
+      ]
+    }
+  ],
+  "simulation": {
+    "classroomId": "ENG-101",
+    "startTime": 540,
+    "duration": 120,
+    "timeInterval": 5
+  }
+}

@@ -1,0 +1,16 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: %pluginName
+Bundle-SymbolicName: cmp453.group12.classroom.edit;singleton:=true
+Automatic-Module-Name: cmp453.group12.classroom.edit
+Bundle-Version: 1.0.0.qualifier
+Bundle-ClassPath: .
+Bundle-Activator: cmp453.group12.classroom.provider.ClassroomEditPlugin$Implementation
+Bundle-Vendor: %providerName
+Bundle-Localization: plugin
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Export-Package: cmp453.group12.classroom.provider
+Require-Bundle: org.eclipse.core.runtime,
+ cmp453.group12.classroom;visibility:=reexport,
+ org.eclipse.emf.edit;visibility:=reexport
+Bundle-ActivationPolicy: lazy
