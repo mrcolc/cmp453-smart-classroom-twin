@@ -1,0 +1,14 @@
+{
+  "classroomId": "ENG-101",
+  "initialState": {
+    "occupancy": 0,
+    "temperature": 24,
+    "illuminance": 400
+  },
+  "events": [
+    { "time": "09:00", "occupancy": 95, "description": "The class begins" },
+    { "time": "09:30", "temperature": 27, "description": "Classroom temperature increases" },
+    { "time": "10:00", "occupancy": 110, "description": "More people enter the classroom" },
+    { "time": "10:30", "occupancy": 0, "description": "All students leave the classroom" }
+  ]
+}
