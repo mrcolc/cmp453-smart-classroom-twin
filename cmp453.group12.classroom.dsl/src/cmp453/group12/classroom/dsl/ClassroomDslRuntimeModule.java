@@ -3,8 +3,12 @@
  */
 package cmp453.group12.classroom.dsl;
 
+import org.eclipse.xtext.validation.IDiagnosticConverter;
+import cmp453.group12.classroom.dsl.validation.ClassroomDiagnosticConverter;
+
 /**
- * Use this class to register components to be used at runtime / without the Equinox extension registry.
+ * Use this class to register components to be used at runtime / without the
+ * Equinox extension registry.
  */
 public class ClassroomDslRuntimeModule extends AbstractClassroomDslRuntimeModule {
 
@@ -13,4 +17,7 @@ public class ClassroomDslRuntimeModule extends AbstractClassroomDslRuntimeModule
 		return cmp453.group12.classroom.dsl.scoping.ClassroomQualifiedNameProvider.class;
 	}
 
+	public Class<? extends IDiagnosticConverter> bindIDiagnosticConverter() {
+		return ClassroomDiagnosticConverter.class;
+	}
 }
